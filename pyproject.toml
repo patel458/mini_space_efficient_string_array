@@ -1,0 +1,14 @@
+[project]
+name = "mini-space-efficient-string-array"
+version = "0.1.0"
+description = "Stores strings in one UTF-8 buffer with offsets instead of per-string headers."
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
