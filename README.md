@@ -25,3 +25,10 @@ A Python `list[str]` with ten thousand short strings allocates ten thousand sepa
 Slicing returns a new `StringArray`, not a list. This is deliberate: slicing a `StringArray` should preserve the compact representation. If you want a list, call `to_list()` on the result. Also, `__setitem__` rejects slice assignment with `TypeError`; use `insert`, `pop`, or `clear` for structural edits.
 
 The class is not thread-safe. It is also not a drop-in replacement for `list` in code that relies on slice assignment or on `list`-specific methods such as `sort` and `reverse`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
